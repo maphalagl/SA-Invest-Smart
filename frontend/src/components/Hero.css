@@ -1,0 +1,388 @@
+/* =========================================
+   SA Invest Smart - Hero Section
+   ========================================= */
+
+:root {
+  --hero-bg: #ffffff;
+  --brand: #5408b2;
+  --brand-hover: #43068f;
+  --brand-soft: #f4eefb;
+  --brand-border: #ddd0f2;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --surface: #ffffff;
+  --surface-subtle: #f8f6fb;
+  --border: #e2e8f0;
+  --positive: #16a34a;
+  --positive-bg: #dcfce7;
+}
+
+/* Hero section */
+
+.hero-section {
+  position: relative;
+  background: var(--hero-bg);
+  color: var(--text-primary);
+  padding-block: clamp(2.75rem, 2rem + 3vw, 4.75rem);
+  border-block-end: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 3rem;
+  }
+}
+
+/* Hero heading */
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  background-color: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  margin-block-end: 1.1rem;
+}
+
+.hero-title {
+  font-size: clamp(1.85rem, 1.35rem + 1.65vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-block-end: 1.1rem;
+}
+
+.hero-title-accent {
+  color: var(--brand);
+  display: block;
+}
+
+.hero-description {
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-inline-size: 34rem;
+  margin-block-end: 1.75rem;
+}
+
+/* Hero buttons */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-end: 1.1rem;
+}
+
+.hero-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.hero-actions .btn-primary {
+  background-color: var(--brand);
+  color: #ffffff;
+}
+
+.hero-actions .btn-primary:hover {
+  background-color: var(--brand-hover);
+}
+
+.hero-actions .btn-secondary {
+  background-color: var(--surface);
+  color: var(--brand);
+  border: 1px solid var(--brand-border);
+}
+
+.hero-actions .btn-secondary:hover {
+  background-color: var(--brand-soft);
+}
+
+/* JSE preview card */
+
+.preview-card {
+  padding: 1.1rem 1.15rem;
+  max-inline-size: 26rem;
+  justify-self: center;
+  inline-size: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--brand);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(30, 20, 50, 0.08);
+}
+
+/* Stock tabs */
+
+.preview-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 0.85rem;
+}
+
+.preview-tab-group {
+  display: inline-flex;
+  gap: 0.25rem;
+  background-color: var(--surface-subtle);
+  padding: 0.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.preview-tab {
+  min-block-size: 1.85rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.preview-tab:hover {
+  color: var(--text-primary);
+}
+
+.preview-tab[aria-pressed="true"] {
+  background-color: var(--brand);
+  color: #ffffff;
+}
+
+/* Badges */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-purple {
+  color: var(--brand);
+  background-color: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+}
+
+.badge-neutral {
+  color: var(--text-secondary);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.badge-positive {
+  color: var(--positive);
+  background-color: var(--positive-bg);
+}
+
+/* Company information */
+
+.preview-company-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--border);
+  margin-block-end: 0.75rem;
+}
+
+.preview-company-id {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.ticker-badge {
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  border-radius: 6px;
+  background-color: var(--brand-soft);
+  color: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  flex: none;
+}
+
+.preview-company-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.preview-company-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.preview-company-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.preview-price-col {
+  text-align: end;
+  flex: none;
+}
+
+.preview-price {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mini financial metrics */
+
+.preview-mini-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-block-end: 0.75rem;
+}
+
+.preview-mini-stats strong {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-mini-dot {
+  color: var(--border);
+}
+
+/* AI insight */
+
+.preview-ai-box {
+  background-color: var(--brand-soft);
+  border: 1px solid var(--brand-border);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.preview-ai-icon {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border-radius: 50%;
+  background-color: var(--brand);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.preview-ai-text {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.preview-ai-title {
+  display: inline;
+  color: var(--brand);
+  font-weight: 700;
+  margin-inline-end: 0.25rem;
+}
+
+/* Demo data disclaimer */
+
+.preview-demo-label {
+  margin-block-start: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 480px) {
+  .preview-card {
+    padding: 0.9rem;
+  }
+
+  .preview-company-header {
+    align-items: flex-start;
+  }
+
+  .preview-price {
+    font-size: 1rem;
+  }
+
+  .preview-mini-stats {
+    font-size: 0.72rem;
+  }
+}
+
+/* Hero dark mode */
+:root[data-theme="dark"] .hero-section {
+  background: var(--surface-subtle);
+}
+
+:root[data-theme="dark"] .preview-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .ticker-badge {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+:root[data-theme="dark"] .preview-ai-box {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+:root[data-theme="dark"] .preview-demo-label {
+  color: var(--text-secondary);
+}

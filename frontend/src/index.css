@@ -1,0 +1,257 @@
+/* ========================================
+   1. Design tokens
+======================================== */
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  color-scheme: light;
+
+  --brand: #5408b2;
+  --brand-hover: #43068f;
+  --brand-soft: #f4eefb;
+  --brand-border: #ddd0f2;
+
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+
+  --surface: #ffffff;
+  --surface-subtle: #f8f6fb;
+
+  --border: #e2e8f0;
+
+  --positive: #16a34a;
+  --positive-bg: #dcfce7;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   2. Dark theme
+======================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --brand: #b98af5;
+  --brand-hover: #d0b2ff;
+  --brand-soft: #302044;
+  --brand-border: #51366f;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a1a1b5;
+
+  --surface: #15121c;
+  --surface-subtle: #201b29;
+
+  --border: #352d40;
+
+  --positive: #4ade80;
+  --positive-bg: #173b2a;
+}
+
+/* ========================================
+   3. Reset and base styles
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+/* ========================================
+   4. Shared layout
+======================================== */
+
+.container {
+  width: min(100% - 2.5rem, 1200px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 5rem;
+}
+
+/* ========================================
+   5. Shared cards
+======================================== */
+
+.card,
+.card-elevated {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.card-elevated {
+  box-shadow: 0 16px 45px rgba(30, 20, 50, 0.08);
+}
+
+/* ========================================
+   6. Shared buttons
+======================================== */
+
+.btn {
+  min-height: 2.65rem;
+  padding: 0.7rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-subtle);
+  border-color: var(--brand);
+}
+
+.btn-lg {
+  min-height: 3rem;
+  padding: 0.8rem 1.35rem;
+}
+
+/* ========================================
+   7. Shared badges
+======================================== */
+
+.badge {
+  width: fit-content;
+  padding: 0.25rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-purple {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.badge-neutral {
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+.badge-positive {
+  background: var(--positive-bg);
+  color: var(--positive);
+}
+
+/* ========================================
+   8. Accessibility
+======================================== */
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   9. Responsive layout
+======================================== */
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 2rem, 1200px);
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
